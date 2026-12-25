@@ -1,161 +1,168 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowUpRight, Eye, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Eye } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { projectsData } from "@/data/projects";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import GlowBackground from "@/components/GlowBackground";
 
 const PROJECTS_PER_PAGE = 6;
 
 export default function ProjectsPage() {
   const [currentPage, setCurrentPage] = useState(1);
-  
+
   const totalPages = Math.ceil(projectsData.length / PROJECTS_PER_PAGE);
   const startIndex = (currentPage - 1) * PROJECTS_PER_PAGE;
-  const currentProjects = projectsData.slice(startIndex, startIndex + PROJECTS_PER_PAGE);
+  const currentProjects = projectsData.slice(
+    startIndex,
+    startIndex + PROJECTS_PER_PAGE
+  );
 
-  const handleNext = () => {
-    if (currentPage < totalPages) setCurrentPage(prev => prev + 1);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const handlePrev = () => {
-    if (currentPage > 1) setCurrentPage(prev => prev - 1);
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <main className="min-h-screen relative overflow-hidden bg-background">
+    <div className="min-h-screen flex flex-col relative bg-background">
       <GlowBackground />
       <Navbar />
-      
-      <div className="relative z-10 pt-32 pb-20 px-6 md:px-20">
-        <div className="max-w-7xl mx-auto">
-          {/* Header */}
-          <div className="text-center md:text-left mb-16 space-y-4">
-            <h1 className="headline-font text-4xl md:text-6xl font-bold text-white tracking-tighter">
-              All <span className="text-secondary drop-shadow-[0_0_20px_rgba(249,115,22,0.3)]">Projects</span>
+
+      <main className="flex-1 relative z-10 pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto space-y-12">
+          <div className="space-y-3 max-w-2xl">
+            <p className="text-xs font-mono uppercase tracking-widest text-secondary">
+              Project Archive
+            </p>
+            <h1 className="headline-font text-4xl sm:text-5xl font-bold text-white tracking-tight">
+              All <span className="text-secondary">Projects</span>
             </h1>
-            <p className="text-on-surface-variant text-xl font-light max-w-2xl">
-              A complete archive of my web development journey, showcasing everything from small experiments to full-scale applications.
+            <p className="text-on-surface-variant text-base sm:text-lg">
+              Full-stack applications, backend PostgreSQL APIs, creative
+              experiments, and foundational learning projects.
             </p>
           </div>
 
-          {/* Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 mb-16">
-            {currentProjects.map((project, index) => (
-              <motion.div
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {currentProjects.map((project) => (
+              <article
                 key={project.slug}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="group flex flex-col gap-5 bg-white/5 border border-white/10 rounded-3xl p-4 hover:border-secondary/30 transition-all duration-300"
+                className="group flex flex-col bg-white/[0.03] border border-white/10 rounded-3xl overflow-hidden hover:border-secondary/35 transition-colors"
               >
-                {/* Image */}
-                <div className="relative aspect-video overflow-hidden rounded-2xl bg-black">
+                <div className="relative aspect-video overflow-hidden bg-surface-container-low border-b border-white/10">
                   <Image
                     src={project.image}
-                    alt={project.title}
+                    alt={`${project.title} preview`}
                     fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
-                  <div className="absolute top-4 left-4 bg-black/50 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
-                    <span className="text-white/80 font-mono text-xs uppercase tracking-widest">{project.category}</span>
-                  </div>
+                  <span className="absolute top-3 left-3 bg-background/85 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 text-white/85 font-mono text-[11px]">
+                    {project.status}
+                  </span>
                 </div>
 
-                {/* Content */}
-                <div className="flex flex-col flex-1 gap-4 px-2">
-                  <div>
-                    <h3 className="headline-font text-xl font-bold text-white mb-2 group-hover:text-secondary transition-colors">
+                <div className="flex flex-col flex-1 gap-4 p-5">
+                  <div className="space-y-1.5">
+                    <p className="text-[11px] font-mono text-white/50">
+                      {project.category}
+                    </p>
+                    <h2 className="headline-font text-xl font-bold text-white group-hover:text-secondary transition-colors">
                       {project.title}
-                    </h3>
-                    <p className="text-on-surface-variant text-sm line-clamp-2">
+                    </h2>
+                    <p className="text-on-surface-variant text-sm line-clamp-2 leading-relaxed">
                       {project.shortDescription}
                     </p>
                   </div>
-                  
-                  {/* Tech */}
-                  <div className="flex flex-wrap gap-2 mt-auto">
-                    {project.technologies.slice(0, 3).map(tech => (
-                      <span key={tech} className="px-2 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] font-mono text-white/60">
+
+                  <div className="flex flex-wrap gap-1.5 mt-auto">
+                    {project.technologies.slice(0, 4).map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2 py-0.5 bg-white/[0.04] border border-white/10 rounded-md text-[11px] font-mono text-white/70"
+                      >
                         {tech}
                       </span>
                     ))}
-                    {project.technologies.length > 3 && (
-                      <span className="px-2 py-1 bg-white/5 border border-white/10 rounded-md text-[10px] font-mono text-white/60">
-                        +{project.technologies.length - 3}
+                    {project.technologies.length > 4 && (
+                      <span className="px-2 py-0.5 bg-white/[0.04] border border-white/10 rounded-md text-[11px] font-mono text-white/50">
+                        +{project.technologies.length - 4}
                       </span>
                     )}
                   </div>
 
-                  {/* Actions */}
-                  <div className="flex items-center justify-between pt-4 border-t border-white/5 mt-2">
-                    <Link 
+                  <div className="flex items-center justify-between pt-4 border-t border-white/10">
+                    <Link
                       href={`/projects/${project.slug}`}
-                      className="text-white hover:text-secondary text-sm font-bold flex items-center gap-2 transition-colors uppercase tracking-wider font-mono"
+                      className="text-white hover:text-secondary text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
                     >
-                      <Eye size={14} /> Details
+                      <Eye size={15} /> Details
                     </Link>
-                    <a 
+                    <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white/60 hover:text-white text-sm font-bold flex items-center gap-1 transition-colors uppercase tracking-wider font-mono"
+                      className="text-white/75 hover:text-secondary text-sm font-semibold inline-flex items-center gap-1 transition-colors"
                     >
-                      Live <ArrowUpRight size={14} />
+                      {project.status === "Backend & Database" ? "Live API" : "Live"}
+                      <ArrowUpRight size={15} />
                     </a>
                   </div>
                 </div>
-              </motion.div>
+              </article>
             ))}
           </div>
 
-          {/* Pagination */}
           {totalPages > 1 && (
-            <div className="flex items-center justify-center gap-4">
+            <div className="flex items-center justify-center gap-3 pt-4">
               <button
-                onClick={handlePrev}
+                type="button"
+                onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="p-3 rounded-full bg-white/5 border border-white/10 text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
+                aria-label="Previous page"
+                className="p-2.5 rounded-full bg-white/[0.04] border border-white/10 text-white disabled:opacity-30 disabled:cursor-not-allowed hover:border-secondary/40 transition-colors"
               >
-                <ChevronLeft size={20} />
+                <ChevronLeft size={18} />
               </button>
-              
+
               <div className="flex items-center gap-2 font-mono text-sm">
-                {[...Array(totalPages)].map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => {
-                      setCurrentPage(i + 1);
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }}
-                    className={`w-10 h-10 flex items-center justify-center rounded-full border transition-all ${
-                      currentPage === i + 1 
-                        ? "bg-secondary/20 border-secondary text-secondary" 
-                        : "bg-white/5 border-white/10 text-white/60 hover:text-white hover:border-white/30"
-                    }`}
-                  >
-                    {i + 1}
-                  </button>
-                ))}
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                  (page) => (
+                    <button
+                      key={page}
+                      type="button"
+                      onClick={() => handlePageChange(page)}
+                      aria-current={currentPage === page ? "page" : undefined}
+                      className={`w-9 h-9 flex items-center justify-center rounded-full border transition-colors ${
+                        currentPage === page
+                          ? "bg-secondary/20 border-secondary text-secondary"
+                          : "bg-white/[0.04] border-white/10 text-white/65 hover:text-white"
+                      }`}
+                    >
+                      {page}
+                    </button>
+                  )
+                )}
               </div>
 
               <button
-                onClick={handleNext}
+                type="button"
+                onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="p-3 rounded-full bg-white/5 border border-white/10 text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/10 transition-colors"
+                aria-label="Next page"
+                className="p-2.5 rounded-full bg-white/[0.04] border border-white/10 text-white disabled:opacity-30 disabled:cursor-not-allowed hover:border-secondary/40 transition-colors"
               >
-                <ChevronRight size={20} />
+                <ChevronRight size={18} />
               </button>
             </div>
           )}
         </div>
-      </div>
-    </main>
+      </main>
+
+      <Footer />
+    </div>
   );
 }

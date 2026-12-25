@@ -1,243 +1,320 @@
 "use client";
 
-import { useRef, useState } from "react";
-import gsap from "gsap";
-import { useGsap } from "@/hooks/useGsap";
-import { Send, Mail, MapPin, Phone, MessageCircle } from "lucide-react";
-import { LinkedinIcon, TwitterIcon, InstagramIcon, FacebookIcon, GithubIcon } from "./Icons";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import {
+  FacebookIcon,
+  GithubIcon,
+  InstagramIcon,
+  LinkedinIcon,
+  TwitterIcon,
+} from "./Icons";
+import { profileData } from "@/data/profile";
 
-const socialLinks = [
-  { name: "GitHub", icon: GithubIcon, href: "https://github.com/SBHimel" },
-  { name: "LinkedIn", icon: LinkedinIcon, href: "https://www.linkedin.com/in/sbhimel/" },
-  { name: "X (Twitter)", icon: TwitterIcon, href: "https://x.com/himel2nd" },
-  { name: "Instagram", icon: InstagramIcon, href: "https://www.instagram.com/s.b.himel3/" },
-  { name: "Facebook", icon: FacebookIcon, href: "https://www.facebook.com/s.b.himel.669113" },
-];
-
+const socialIconMap = {
+  GitHub: GithubIcon,
+  LinkedIn: LinkedinIcon,
+  "X (Twitter)": TwitterIcon,
+  Instagram: InstagramIcon,
+  Facebook: FacebookIcon,
+};
 
 export default function Contact() {
-  const containerRef = useRef<HTMLDivElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [feedbackMessage, setFeedbackMessage] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (isSubmitting) return;
 
-    setIsSubmitting(true);
-    setStatus("idle");
-
     const form = e.currentTarget;
     const formData = new FormData(form);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const subject = String(formData.get("subject") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+
+    if (!name || !email || !subject || !message) {
+      setStatus("error");
+      setFeedbackMessage("Please fill out all fields before sending.");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus("error");
+      setFeedbackMessage("Please enter a valid email address.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setStatus("idle");
+    setFeedbackMessage("");
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
+        headers: { Accept: "application/json" },
         body: formData,
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => null);
 
-      if (data.success) {
+      if (response.ok && data?.success === true) {
         setStatus("success");
+        setFeedbackMessage(
+          "Message delivered! Thank you for reaching out—I will reply soon."
+        );
         form.reset();
       } else {
         setStatus("error");
+        setFeedbackMessage(
+          data?.message ||
+            "The form service could not process your request right now. Please email me directly."
+        );
       }
     } catch {
       setStatus("error");
+      setFeedbackMessage(
+        "Unable to reach the form service from your network. Please email me directly at " +
+          profileData.email
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  useGsap(() => {
-    gsap.from(containerRef.current?.children || [], {
-      opacity: 0,
-      y: 30,
-      stagger: 0.1,
-      duration: 1,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top 80%",
-      },
-    });
-  });
-
   return (
-    <section id="contact-me" className="py-20 lg:py-32 px-6 md:px-20 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto">
-        <div ref={containerRef} className="grid grid-cols-1 lg:grid-cols-2 gap-20">
-          <div className="space-y-8 md:space-y-12">
-            <div>
-              <h2 className="headline-font text-3xl md:text-6xl font-bold text-white mb-6">
-                Let's build <br />
-                <span className="text-secondary">something great.</span>
-              </h2>
-              <p className="text-on-surface-variant text-xl font-light max-w-md leading-relaxed">
-                I'm always open to discussing new projects, creative ideas or opportunities to be part of your visions.
-              </p>
-            </div>
+    <section
+      id="contact-me"
+      className="py-10 md:py-16 scroll-mt-20 border-t border-white/5"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+        <div className="lg:col-span-5 space-y-5">
+          <div className="space-y-2">
+            <p className="text-xs font-mono uppercase tracking-widest text-secondary">
+              Contact
+            </p>
+            <h2 className="headline-font text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
+              Let&apos;s connect and{" "}
+              <span className="text-secondary">build together</span>.
+            </h2>
+            <p className="text-on-surface-variant text-sm sm:text-base leading-relaxed">
+              Open to internships, entry-level developer opportunities, and
+              collaborative full-stack or backend projects.
+            </p>
+          </div>
 
-            <div className="space-y-6">
-              <motion.a 
-                href="tel:+8801840385793" 
-                whileTap={{ scale: 0.98 }}
-                className="flex items-center gap-6 group w-fit"
-              >
-                <div className="w-12 h-12 rounded-xl glass flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
-                  <Phone size={24} />
-                </div>
-                <div>
-                  <p className="text-white/60 text-sm font-mono uppercase">Phone</p>
-                  <p className="text-white text-lg">+8801840385793</p>
-                </div>
-              </motion.a>
-
-              <motion.a 
-                href="https://wa.me/8801840385793" 
-                target="_blank"
-                rel="noopener noreferrer"
-                whileTap={{ scale: 0.98 }}
-                className="flex items-center gap-6 group w-fit"
-              >
-                <div className="w-12 h-12 rounded-xl glass flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
-                  <MessageCircle size={24} />
-                </div>
-                <div>
-                  <p className="text-white/60 text-sm font-mono uppercase">WHATSAPP</p>
-                  <p className="text-white text-lg">+880 1840-385793</p>
-                </div>
-              </motion.a>
-
-              <motion.a 
-                href="mailto:s.b.himel21@gmail.com" 
-                target="_blank"
-                rel="noopener noreferrer"
-                whileTap={{ scale: 0.98 }}
-                className="flex items-center gap-6 group w-fit"
-              >
-                <div className="w-12 h-12 rounded-xl glass flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
-                  <Mail size={24} />
-                </div>
-                <div>
-                  <p className="text-white/60 text-sm font-mono uppercase">Email</p>
-                  <p className="text-white text-lg">s.b.himel21@gmail.com</p>
-                </div>
-              </motion.a>
-
-              <div className="flex items-center gap-6 group">
-                <div className="w-12 h-12 rounded-xl glass flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
-                  <MapPin size={24} />
-                </div>
-                <div>
-                  <p className="text-white/60 text-sm font-mono uppercase">Location</p>
-                  <p className="text-white text-lg">Brahmanbaria, Bangladesh</p>
-                </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+            <a
+              href={`mailto:${profileData.email}`}
+              className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-secondary/40 transition-colors"
+            >
+              <div className="w-9 h-9 rounded-lg bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary shrink-0">
+                <Mail size={17} />
               </div>
+              <div className="min-w-0">
+                <p className="text-[10px] font-mono uppercase text-white/50">Email</p>
+                <p className="text-xs sm:text-sm text-white truncate">
+                  {profileData.email}
+                </p>
+              </div>
+            </a>
 
-              <div className="pt-6 flex flex-wrap gap-4">
-                {socialLinks.map((social, index) => (
-                  <motion.a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="relative group flex items-center justify-center w-12 h-12 rounded-xl glass text-white/70 overflow-visible"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ 
-                      duration: 0.5, 
-                      delay: 0.2 + index * 0.1,
-                      ease: "easeOut"
-                    }}
-                    whileHover={{ 
-                      scale: 1.2,
-                      color: "#ff6b00",
-                      boxShadow: "0 0 25px rgba(255, 107, 0, 0.4)",
-                    }}
-                    whileTap={{ scale: 0.9 }}
-                  >
-                    <social.icon size={24} className="relative z-10" />
-                    
-                    {/* Floating Animation */}
-                    <motion.div
-                      className="absolute inset-0 pointer-events-none"
-                      animate={{ y: [0, -5, 0] }}
-                      transition={{
-                        duration: 3,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                        delay: index * 0.2
-                      }}
-                    />
+            <a
+              href={`tel:${profileData.phone}`}
+              className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-secondary/40 transition-colors"
+            >
+              <div className="w-9 h-9 rounded-lg bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary shrink-0">
+                <Phone size={17} />
+              </div>
+              <div>
+                <p className="text-[10px] font-mono uppercase text-white/50">Phone</p>
+                <p className="text-xs sm:text-sm text-white">
+                  {profileData.phone}
+                </p>
+              </div>
+            </a>
 
-                    {/* Tooltip */}
-                    <div className="absolute -top-12 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-neutral-900 border border-white/10 text-white text-[10px] font-mono uppercase tracking-wider rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none translate-y-2 group-hover:translate-y-0 shadow-2xl z-50 whitespace-nowrap">
-                      {social.name}
-                      <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-neutral-900 border-r border-b border-white/10 rotate-45" />
-                    </div>
-                  </motion.a>
-                ))}
+            <a
+              href={profileData.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-secondary/40 transition-colors"
+            >
+              <div className="w-9 h-9 rounded-lg bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary shrink-0">
+                <MessageCircle size={17} />
+              </div>
+              <div>
+                <p className="text-[10px] font-mono uppercase text-white/50">
+                  WhatsApp
+                </p>
+                <p className="text-xs sm:text-sm text-white">
+                  {profileData.whatsapp}
+                </p>
+              </div>
+            </a>
+
+            <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+              <div className="w-9 h-9 rounded-lg bg-secondary/10 border border-secondary/20 flex items-center justify-center text-secondary shrink-0">
+                <MapPin size={17} />
+              </div>
+              <div>
+                <p className="text-[10px] font-mono uppercase text-white/50">
+                  Location
+                </p>
+                <p className="text-xs sm:text-sm text-white">
+                  {profileData.location}
+                </p>
               </div>
             </div>
           </div>
 
-          <div className="glass p-10 rounded-3xl border-white/5 relative group">
-            <div className="absolute inset-0 bg-secondary/5 blur-[100px] rounded-full pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-            
-            <form onSubmit={handleSubmit} className="space-y-8 relative z-10">
-              <input type="hidden" name="access_key" value="9c8ff722-9b06-4de7-a3f0-3eb18f49c17e" />
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="space-y-2">
-                  <label className="text-sm font-mono text-white/60 uppercase">Full Name</label>
-                  <input type="text" name="name" required className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-secondary/50 transition-colors" placeholder="Your full name" />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-mono text-white/60 uppercase">Email Address</label>
-                  <input type="email" name="email" required className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-secondary/50 transition-colors" placeholder="you@example.com" />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-mono text-white/60 uppercase">Subject</label>
-                <input type="text" name="subject" required className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-secondary/50 transition-colors" placeholder="Project Inquiry" />
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-mono text-white/60 uppercase">Message</label>
-                <textarea rows={5} name="message" required className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-secondary/50 transition-colors resize-none" placeholder="How can I help you?"></textarea>
-              </div>
-
-              {status === "success" && (
-                <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-mono">
-                  Message sent successfully! I&apos;ll get back to you soon.
-                </div>
-              )}
-
-              {status === "error" && (
-                <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-sm font-mono">
-                  Something went wrong. Please try again.
-                </div>
-              )}
-
-              <motion.button 
-                type="submit"
-                disabled={isSubmitting}
-                whileTap={{ scale: 0.95 }}
-                className="w-full bg-secondary text-white headline-font font-bold py-5 rounded-xl flex items-center justify-center gap-3 hover:brightness-110 transition-all shadow-xl shadow-secondary/20 group disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isSubmitting ? (
-                  "Sending..."
-                ) : (
-                  <>
-                    Send Message <Send size={20} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                  </>
-                )}
-              </motion.button>
-            </form>
+          <div className="flex flex-wrap gap-2 pt-1">
+            {profileData.socialLinks.map((social) => {
+              const Icon =
+                socialIconMap[social.name as keyof typeof socialIconMap] ||
+                GithubIcon;
+              return (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.name}
+                  title={social.name}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-white/80 hover:text-secondary hover:border-secondary/40 transition-colors"
+                >
+                  <Icon size={14} />
+                  <span>{social.name}</span>
+                </a>
+              );
+            })}
           </div>
+        </div>
+
+        {/* Contact Form */}
+        <div className="lg:col-span-7 rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-white/10 p-5 sm:p-6 md:p-8">
+          <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            <input
+              type="hidden"
+              name="access_key"
+              value={profileData.web3FormsAccessKey}
+            />
+            <input
+              type="hidden"
+              name="from_name"
+              value="Himel Portfolio Contact"
+            />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="space-y-2">
+                <label
+                  htmlFor="contact-name"
+                  className="block text-xs font-mono text-white/65 uppercase tracking-wider"
+                >
+                  Full Name
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  name="name"
+                  required
+                  className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-3.5 text-sm sm:text-base text-white placeholder:text-white/35 focus:outline-none focus:border-secondary transition-colors"
+                  placeholder="Your name"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label
+                  htmlFor="contact-email"
+                  className="block text-xs font-mono text-white/65 uppercase tracking-wider"
+                >
+                  Email Address
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  name="email"
+                  required
+                  className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-3.5 text-sm sm:text-base text-white placeholder:text-white/35 focus:outline-none focus:border-secondary transition-colors"
+                  placeholder="you@example.com"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label
+                htmlFor="contact-subject"
+                className="block text-xs font-mono text-white/65 uppercase tracking-wider"
+              >
+                Subject
+              </label>
+              <input
+                id="contact-subject"
+                type="text"
+                name="subject"
+                required
+                className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-3.5 text-sm sm:text-base text-white placeholder:text-white/35 focus:outline-none focus:border-secondary transition-colors"
+                placeholder="Opportunity or Project Inquiry"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label
+                htmlFor="contact-message"
+                className="block text-xs font-mono text-white/65 uppercase tracking-wider"
+              >
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                rows={5}
+                name="message"
+                required
+                className="w-full bg-white/[0.04] border border-white/15 rounded-xl px-4 py-3.5 text-sm sm:text-base text-white placeholder:text-white/35 focus:outline-none focus:border-secondary transition-colors resize-y"
+                placeholder="Tell me a bit about your message..."
+              />
+            </div>
+
+            {status === "success" && (
+              <div
+                role="status"
+                className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm"
+              >
+                {feedbackMessage}
+              </div>
+            )}
+
+            {status === "error" && (
+              <div
+                role="alert"
+                className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm space-y-2"
+              >
+                <p>{feedbackMessage}</p>
+                <a
+                  href={`mailto:${profileData.email}`}
+                  className="inline-block font-mono text-xs underline text-white"
+                >
+                  Open Email Client ({profileData.email})
+                </a>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full bg-secondary text-white headline-font font-semibold py-4 rounded-xl flex items-center justify-center gap-2.5 hover:brightness-110 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base"
+            >
+              {isSubmitting ? (
+                "Sending..."
+              ) : (
+                <>
+                  Send Message <Send size={18} />
+                </>
+              )}
+            </button>
+          </form>
         </div>
       </div>
     </section>

@@ -1,152 +1,136 @@
 "use client";
 
-import { useRef } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { useGsap } from "@/hooks/useGsap";
+import { Menu, X } from "lucide-react";
 
-import { useState } from "react";
-import { Menu, X, Home, Code2, Cpu, User2, Mail, GraduationCap } from "lucide-react";
-import { AnimatePresence } from "framer-motion";
+const navItems = [
+  { id: "home", label: "Home" },
+  { id: "about-me", label: "About" },
+  { id: "video-resume", label: "Video Resume" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
+  { id: "experience", label: "Experience" },
+  { id: "blog", label: "Blog" },
+  { id: "beyond-the-code", label: "Beyond the Code" },
+  { id: "contact-me", label: "Contact" },
+];
 
-const Navbar = () => {
+export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const navRef = useRef<HTMLElement>(null);
-  const linksRef = useRef<HTMLUListElement>(null);
+  const menuContainerRef = useRef<HTMLDivElement>(null);
 
-  useGsap(() => {
-    gsap.from(navRef.current, {
-      y: -100,
-      opacity: 0,
-      duration: 1,
-      ease: "power4.out",
-    });
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    const handleResize = () => {
+      if (window.innerWidth >= 1280) setIsOpen(false);
+    };
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        menuContainerRef.current &&
+        !menuContainerRef.current.contains(e.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    };
 
-    gsap.from(linksRef.current?.children || [], {
-      y: -20,
-      opacity: 0,
-      stagger: 0.1,
-      duration: 0.8,
-      delay: 0.3,
-      ease: "power3.out",
-    });
-  });
-
-  const handleMagnetic = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const link = e.currentTarget;
-    const rect = link.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-
-    gsap.to(link, {
-      x: x * 0.4,
-      y: y * 0.4,
-      duration: 0.3,
-      ease: "power2.out",
-    });
-  };
-
-  const resetMagnetic = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    gsap.to(e.currentTarget, {
-      x: 0,
-      y: 0,
-      duration: 0.5,
-      ease: "elastic.out(1, 0.3)",
-    });
-  };
-
-  const navItems = [
-    { label: "home", title: "Home", icon: Home },
-    { label: "about-me", title: "About", icon: User2 },
-    { label: "skills", title: "Skills", icon: Cpu },
-    { label: "education", title: "Education", icon: GraduationCap },
-    { label: "projects", title: "Projects", icon: Code2 },
-    { label: "contact-me", title: "Contact", icon: Mail },
-  ];
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   return (
-    <>
-    <nav
-      ref={navRef}
-      className="fixed top-0 left-0 w-full z-50 transition-all duration-300"
-    >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center glass-nav backdrop-blur-xl border-b border-white/10">
-        <div className="flex items-center gap-2">
-          <motion.div whileTap={{ scale: 0.95 }}>
-            <Link href="/" className="text-white headline-font font-bold text-xl flex items-center gap-1 group">
-              <svg className="w-6 h-6 text-secondary group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M13 10V3L4 14h7v7l9-11h-7z" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"></path>
-              </svg>
-              <span>S.B. Himel</span>
-            </Link>
-          </motion.div>
-        </div>
+    <header className="fixed top-0 left-0 w-full z-50 border-b border-white/10 bg-background/90 backdrop-blur-xl">
+      <nav
+        ref={menuContainerRef}
+        aria-label="Main navigation"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 relative"
+      >
+        <Link
+          href="/#home"
+          onClick={() => setIsOpen(false)}
+          className="text-white headline-font font-bold text-lg flex items-center gap-2 shrink-0 group"
+        >
+          <svg
+            className="w-5 h-5 text-secondary group-hover:scale-105 transition-transform"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M13 10V3L4 14h7v7l9-11h-7z"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+            />
+          </svg>
+          <span>S.B. Himel</span>
+        </Link>
 
-        {/* Desktop Links */}
-        <ul ref={linksRef} className="hidden md:flex gap-8 text-on-surface-variant text-sm font-medium headline-font">
+        {/* Desktop Navigation (1280px+ so all 10 links fit cleanly on one row without wrapping) */}
+        <ul className="hidden xl:flex items-center gap-5 text-xs font-medium text-on-surface-variant">
           {navItems.map((item) => (
-            <li key={item.label}>
+            <li key={item.id} className="shrink-0">
               <Link
-                href={`/#${item.label}`}
-                onMouseMove={handleMagnetic}
-                onMouseLeave={resetMagnetic}
-                className="hover:text-secondary transition-colors relative group flex items-center gap-1.5 py-2 px-1"
+                href={`/#${item.id}`}
+                className="hover:text-secondary transition-colors py-1.5 whitespace-nowrap"
               >
-                <item.icon size={16} className="text-white group-hover:text-secondary transition-colors" />
-                <span>{item.title}</span>
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-secondary transition-all group-hover:w-full" />
+                {item.label}
               </Link>
             </li>
           ))}
         </ul>
 
-        {/* Mobile Toggle */}
-        <motion.button
-          whileTap={{ scale: 0.9 }}
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-white p-2 glass rounded-lg"
+        {/* Compact Toggle (tablet only: 768px–1279px; mobile <768px uses MobileLeftRail) */}
+        <button
+          type="button"
+          onClick={() => setIsOpen((prev) => !prev)}
+          aria-expanded={isOpen}
+          aria-controls="compact-nav-dropdown"
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          className="hidden md:inline-flex xl:hidden items-center justify-center text-white w-10 h-10 rounded-lg bg-white/[0.05] border border-white/15 hover:border-secondary/50 transition-colors cursor-pointer"
         >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </motion.button>
-      </div>
-    </nav>
+          {isOpen ? (
+            <X size={20} className="pointer-events-none" />
+          ) : (
+            <Menu size={20} className="pointer-events-none" />
+          )}
+        </button>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
+        {/* Small Compact Dropdown Menu (tablet only: 768px–1279px) */}
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-40 md:hidden bg-background/95 backdrop-blur-xl flex flex-col items-center justify-center pt-20"
+          <div
+            id="compact-nav-dropdown"
+            role="menu"
+            aria-label="Section navigation"
+            className="hidden md:block xl:hidden absolute right-4 sm:right-6 lg:right-8 top-[4.25rem] w-60 max-w-[calc(100vw-2rem)] max-h-[70vh] overflow-y-auto rounded-2xl bg-surface-container-low/95 backdrop-blur-xl border border-white/15 p-2 shadow-2xl"
           >
-            <ul className="flex flex-col gap-10 text-center">
-              {navItems.map((item, i) => (
-                <motion.li
-                  key={item.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  whileTap={{ scale: 0.9 }}
-                  transition={{ delay: i * 0.1 }}
-                >
+            <ul className="flex flex-col gap-0.5">
+              {navItems.map((item) => (
+                <li key={item.id}>
                   <Link
-                    href={`/#${item.label}`}
+                    href={`/#${item.id}`}
+                    role="menuitem"
                     onClick={() => setIsOpen(false)}
-                    className="text-4xl font-bold headline-font text-white hover:text-secondary transition-colors flex items-center justify-center gap-3"
+                    className="block px-3.5 py-2 rounded-xl text-sm font-medium text-white/85 hover:text-secondary hover:bg-white/[0.05] transition-colors"
                   >
-                    <item.icon size={32} />
-                    <span>{item.title}</span>
+                    {item.label}
                   </Link>
-                </motion.li>
+                </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
-    </>
+      </nav>
+    </header>
   );
-};
-
-export default Navbar;
-
+}

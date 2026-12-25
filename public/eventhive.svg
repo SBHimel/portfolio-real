@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#0f0524"/>
+  <rect x="0" y="0" width="1200" height="675" fill="url(#bg-grad)"/>
+  <g opacity="0.18" stroke="#f97316" stroke-width="1">
+    <path d="M0 112.5H1200M0 225H1200M0 337.5H1200M0 450H1200M0 562.5H1200"/>
+    <path d="M150 0V675M300 0V675M450 0V675M600 0V675M750 0V675M900 0V675M1050 0V675"/>
+  </g>
+  <!-- Top Header Badge -->
+  <rect x="72" y="56" width="248" height="36" rx="18" fill="#1e1b4b" stroke="#f97316" stroke-opacity="0.4"/>
+  <text x="96" y="79" fill="#f97316" font-family="monospace" font-size="14" font-weight="bold">BACKEND API · POSTGRESQL</text>
+  <text x="72" y="142" fill="#ffffff" font-family="sans-serif" font-size="48" font-weight="bold">EventHive Architecture</text>
+  <text x="72" y="178" fill="#c7c6cd" font-family="sans-serif" font-size="20">TypeScript · Express.js · pg Pool · JWT · Relational SQL Schema</text>
+
+  <!-- Users Table -->
+  <rect x="72" y="232" width="300" height="240" rx="16" fill="#170a36" stroke="#ffffff" stroke-opacity="0.15"/>
+  <rect x="72" y="232" width="300" height="48" rx="16" fill="#2e1065"/>
+  <text x="96" y="262" fill="#ffffff" font-family="monospace" font-size="18" font-weight="bold">TABLE: users</text>
+  <text x="96" y="312" fill="#f97316" font-family="monospace" font-size="15">PK  id (SERIAL)</text>
+  <text x="96" y="344" fill="#e5e7eb" font-family="monospace" font-size="15">    name, email (UNIQUE)</text>
+  <text x="96" y="376" fill="#e5e7eb" font-family="monospace" font-size="15">    password (bcrypt)</text>
+  <text x="96" y="408" fill="#e5e7eb" font-family="monospace" font-size="15">    role (attendee|organizer)</text>
+  <text x="96" y="440" fill="#9ca3af" font-family="monospace" font-size="14">    created_at, updated_at</text>
+
+  <!-- Events Table -->
+  <rect x="450" y="232" width="300" height="240" rx="16" fill="#170a36" stroke="#f97316" stroke-opacity="0.35"/>
+  <rect x="450" y="232" width="300" height="48" rx="16" fill="#431407"/>
+  <text x="474" y="262" fill="#fdba74" font-family="monospace" font-size="18" font-weight="bold">TABLE: events</text>
+  <text x="474" y="312" fill="#f97316" font-family="monospace" font-size="15">PK  id (SERIAL)</text>
+  <text x="474" y="344" fill="#e5e7eb" font-family="monospace" font-size="15">    title, category, date</text>
+  <text x="474" y="376" fill="#e5e7eb" font-family="monospace" font-size="15">    total_seats, available_seats</text>
+  <text x="474" y="408" fill="#e5e7eb" font-family="monospace" font-size="15">    price (NUMERIC 10,2)</text>
+  <text x="474" y="440" fill="#a855f7" font-family="monospace" font-size="15">FK  organizer_id → users.id</text>
+
+  <!-- Bookings Table -->
+  <rect x="828" y="232" width="300" height="240" rx="16" fill="#170a36" stroke="#a855f7" stroke-opacity="0.4"/>
+  <rect x="828" y="232" width="300" height="48" rx="16" fill="#2e1065"/>
+  <text x="852" y="262" fill="#e9d5ff" font-family="monospace" font-size="18" font-weight="bold">TABLE: bookings</text>
+  <text x="852" y="312" fill="#f97316" font-family="monospace" font-size="15">PK  id (SERIAL)</text>
+  <text x="852" y="344" fill="#a855f7" font-family="monospace" font-size="15">FK  event_id → events.id</text>
+  <text x="852" y="376" fill="#a855f7" font-family="monospace" font-size="15">FK  attendee_id → users.id</text>
+  <text x="852" y="408" fill="#e5e7eb" font-family="monospace" font-size="15">    tickets_booked, total_price</text>
+  <text x="852" y="440" fill="#e5e7eb" font-family="monospace" font-size="15">    status (confirmed|cancelled)</text>
+
+  <!-- Relation Lines -->
+  <path d="M372 352H450" stroke="#f97316" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M750 352H828" stroke="#a855f7" stroke-width="2.5" stroke-dasharray="6 4"/>
+
+  <!-- Endpoints Bar -->
+  <rect x="72" y="520" width="1056" height="92" rx="16" fill="#170a36" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="96" y="556" fill="#f97316" font-family="monospace" font-size="15" font-weight="bold">REST ENDPOINTS</text>
+  <text x="96" y="588" fill="#c7c6cd" font-family="monospace" font-size="15">POST /api/auth/register · POST /api/auth/login · GET/POST/PATCH/DELETE /api/events · POST/PATCH /api/bookings</text>
+
+  <defs>
+    <radialGradient id="bg-grad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(950 120) rotate(140) scale(750 550)">
+      <stop stop-color="#f97316" stop-opacity="0.18"/>
+      <stop offset="0.5" stop-color="#4c1d95" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#0f0524" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>

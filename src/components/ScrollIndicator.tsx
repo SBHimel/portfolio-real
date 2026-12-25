@@ -1,41 +1,53 @@
 "use client";
 
-import { useRef } from "react";
-import { motion } from "framer-motion";
-import gsap from "gsap";
-import { useGsap } from "@/hooks/useGsap";
+import { motion, useReducedMotion } from "framer-motion";
 
-const ScrollIndicator = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
+export default function ScrollIndicator() {
+  const prefersReducedMotion = useReducedMotion();
 
-  useGsap(() => {
-    gsap.to(containerRef.current, {
-      opacity: 0,
-      y: 20,
-      pointerEvents: "none",
-      scrollTrigger: {
-        trigger: "body",
-        start: "100 top",
-        toggleActions: "play none none reverse",
-      },
-    });
-  });
+  const handleClick = () => {
+    const home = document.getElementById("home");
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (home) {
+      home.scrollIntoView({
+        behavior: reduced ? "auto" : "smooth",
+        block: "start",
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    }
+  };
 
   return (
-    <div
-      ref={containerRef}
-      className="fixed bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-30"
-    >
-      <span className="text-[10px] uppercase tracking-[0.3em] font-bold headline-font text-secondary">
-        Scroll
-      </span>
-      <motion.div
-        animate={{ height: [64, 40, 64] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        className="w-[1px] bg-gradient-to-b from-secondary to-transparent"
-      />
+    <div className="hidden md:flex justify-center pt-6">
+      <button
+        type="button"
+        onClick={handleClick}
+        aria-label="Scroll indicator — return to Home"
+        className="flex flex-col items-center gap-1.5 text-secondary/90 hover:text-secondary transition-colors cursor-pointer"
+      >
+        <span className="text-[10px] uppercase tracking-[0.28em] font-semibold headline-font">
+          Scroll
+        </span>
+        {/* Fixed-height container + GPU scaleY prevents document height shifts on tablet/desktop */}
+        <div className="h-8 flex items-start justify-center">
+          {prefersReducedMotion ? (
+            <div className="w-px h-7 bg-gradient-to-b from-secondary to-transparent" />
+          ) : (
+            <motion.div
+              animate={{ scaleY: [1, 0.6, 1] }}
+              transition={{
+                duration: 2.2,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="w-px h-7 origin-top bg-gradient-to-b from-secondary to-transparent"
+            />
+          )}
+        </div>
+      </button>
     </div>
   );
-};
-
-export default ScrollIndicator;
+}

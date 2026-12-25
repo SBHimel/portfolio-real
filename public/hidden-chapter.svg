@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#0d061c"/>
+  <rect width="1200" height="675" fill="url(#hc-glow)"/>
+  <rect x="96" y="88" width="1008" height="499" rx="28" fill="#150b2b" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="132" y="132" width="180" height="32" rx="16" fill="#2e1065" stroke="#a855f7" stroke-opacity="0.4"/>
+  <text x="155" y="153" fill="#e9d5ff" font-family="monospace" font-size="13" letter-spacing="2">INTERACTIVE STORY</text>
+  <text x="132" y="252" fill="#ffffff" font-family="Georgia, serif" font-size="68" font-weight="bold">The Hidden Chapter</text>
+  <text x="132" y="316" fill="#d8b4fe" font-family="Georgia, serif" font-size="26" font-style="italic">“Some stories are not meant to be discovered all at once.”</text>
+  <line x1="132" y1="364" x2="380" y2="364" stroke="#f97316" stroke-width="2" stroke-opacity="0.7"/>
+  <text x="132" y="420" fill="#c7c6cd" font-family="sans-serif" font-size="21">A cinematic narrative web experience blending hidden clues,</text>
+  <text x="132" y="454" fill="#c7c6cd" font-family="sans-serif" font-size="21">personal writing, and chapter-by-chapter discovery.</text>
+  <rect x="132" y="498" width="132" height="34" rx="10" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="158" y="520" fill="#e5e7eb" font-family="monospace" font-size="14">Next.js</text>
+  <rect x="280" y="498" width="154" height="34" rx="10" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="302" y="520" fill="#e5e7eb" font-family="monospace" font-size="14">TypeScript</text>
+  <rect x="450" y="498" width="166" height="34" rx="10" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="470" y="520" fill="#e5e7eb" font-family="monospace" font-size="14">Framer Motion</text>
+  <rect x="632" y="498" width="174" height="34" rx="10" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="652" y="520" fill="#e5e7eb" font-family="monospace" font-size="14">Express + MongoDB</text>
+  <defs>
+    <radialGradient id="hc-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(880 180) rotate(135) scale(650 480)">
+      <stop stop-color="#a855f7" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#f97316" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#0d061c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>

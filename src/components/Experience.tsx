@@ -1,100 +1,63 @@
-"use client";
-
-import { useRef } from "react";
-import gsap from "gsap";
-import { useGsap } from "@/hooks/useGsap";
-
-const experiences = [
-  {
-    period: "2024",
-    title: "Started My Journey",
-    description: "Began my Diploma in Computer Science & Technology and started exploring web development.",
-  },
-  {
-    period: "2024 — 2025",
-    title: "Building the Foundation",
-    description: "Studied the fundamentals of programming, web development, and computer science while completing my first four semesters at Habiganj Polytechnic Institute.",
-  },
-  {
-    period: "2025 — Present",
-    title: "Continuing & Growing",
-    description: "Transferred to Brahmanbaria Polytechnic Institute and currently pursuing my 5th semester while developing real-world full-stack web applications.",
-  },
-  {
-    period: "Present",
-    title: "Building Real-World Projects",
-    description: "Created full-stack applications including AuraStudy, GizmoGrid, SkillSwap, and IdeaVault.",
-  },
-  {
-    period: "Future",
-    title: "Professional Software Developer",
-    description: "Continuously learning, building, and preparing for a professional career in software development.",
-  },
-];
+import { CheckCircle2, FolderGit2 } from "lucide-react";
+import { experienceData } from "@/data/experience";
 
 export default function Experience() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const lineRef = useRef<HTMLDivElement>(null);
-
-  useGsap(() => {
-    gsap.from(lineRef.current, {
-      scaleY: 0,
-      transformOrigin: "top",
-      duration: 1.5,
-      ease: "none",
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top 60%",
-        end: "bottom 40%",
-        scrub: true,
-      },
-    });
-
-    const items = containerRef.current?.querySelectorAll(".exp-item");
-    items?.forEach((item) => {
-      gsap.from(item, {
-        opacity: 0,
-        x: -50,
-        duration: 1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: item,
-          start: "top 80%",
-        },
-      });
-    });
-  });
-
   return (
-    <section id="experience" className="py-20 lg:py-32 px-6 md:px-20 relative bg-black/10">
-      <div className="max-w-5xl mx-auto">
-        <h2 className="headline-font text-3xl md:text-6xl font-bold text-white mb-12 md:mb-20 text-center">
-          Career <span className="text-secondary">Path</span>
-        </h2>
+    <section id="experience" className="py-10 md:py-16 scroll-mt-20 border-t border-white/5">
+      <div className="space-y-6 md:space-y-8">
+        <div className="space-y-2 max-w-2xl">
+          <p className="text-xs font-mono uppercase tracking-widest text-secondary">
+            Practical Track Record
+          </p>
+          <h2 className="headline-font text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
+            Project-Based <span className="text-secondary">Experience</span>
+          </h2>
+          <p className="text-on-surface-variant text-sm sm:text-base">
+            Hands-on software engineering practice built through structured
+            assignments, full-stack builds, and backend API projects rather than
+            claimed industry employment.
+          </p>
+        </div>
 
-        <div ref={containerRef} className="relative pl-8 md:pl-0">
-          {/* Vertical Line */}
-          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-white/10 -translate-x-1/2" />
-          <div ref={lineRef} className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-secondary -translate-x-1/2" />
-
-          <div className="space-y-12 md:space-y-24">
-            {experiences.map((exp, i) => (
-              <div key={i} className={`exp-item flex flex-col md:flex-row items-center gap-10 ${i % 2 === 0 ? "md:flex-row-reverse" : ""}`}>
-                <div className="hidden md:block w-1/2" />
-                
-                {/* Dot */}
-                <div className="absolute left-8 md:left-1/2 w-4 h-4 bg-secondary rounded-full -translate-x-1/2 z-10 border-4 border-background" />
-
-                <div className={`w-full md:w-1/2 glass p-8 rounded-2xl border-white/5 hover:border-secondary/30 transition-colors relative`}>
-                  <span className="text-secondary font-mono text-sm uppercase block mb-2">{exp.period}</span>
-                  <h3 className="headline-font text-2xl font-bold text-white mb-3">{exp.title}</h3>
-                  <p className="text-on-surface-variant font-light leading-relaxed">
-                    {exp.description}
-                  </p>
-                </div>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          {experienceData.map((item) => (
+            <div
+              key={item.roleTitle}
+              className="rounded-2xl bg-white/[0.03] border border-white/10 p-5 flex flex-col gap-3 hover:border-secondary/30 transition-colors"
+            >
+              <div className="space-y-1">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-secondary">
+                  <FolderGit2 size={13} />
+                  {item.period}
+                </span>
+                <h3 className="headline-font text-lg font-bold text-white">
+                  {item.roleTitle}
+                </h3>
+                <p className="text-[11px] font-mono text-white/55">
+                  {item.context}
+                </p>
               </div>
-            ))}
-          </div>
+
+              <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                {item.summary}
+              </p>
+
+              <ul className="space-y-1.5 pt-2 border-t border-white/10 mt-auto">
+                {item.highlights.map((highlight) => (
+                  <li
+                    key={highlight}
+                    className="flex items-start gap-2 text-xs text-white/80 leading-relaxed"
+                  >
+                    <CheckCircle2
+                      size={14}
+                      className="text-emerald-400 shrink-0 mt-0.5"
+                    />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>

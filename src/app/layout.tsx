@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import BackToTop from "@/components/BackToTop";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -18,12 +19,19 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "S.B. Himel - Portfolio",
-  description: "Web designer and front-end developer passionate about creating fluid, user-centric experiences.",
+  metadataBase: new URL("https://himel-portfolio-brown.vercel.app"),
+  title: "S.B. Himel — Full-Stack Web Developer Portfolio",
+  description:
+    "Full-Stack Web Developer focused on building practical web applications, Express/Node.js backend systems, and MongoDB/PostgreSQL database-driven solutions.",
+  openGraph: {
+    title: "S.B. Himel — Full-Stack Web Developer",
+    description:
+      "Portfolio of S.B. Himel: full-stack projects, backend REST APIs, Programming Hero learning roadmap, and creative writing.",
+    url: "https://himel-portfolio-brown.vercel.app/",
+    siteName: "S.B. Himel Portfolio",
+    type: "website",
+  },
 };
-
-import SmoothScroll from "@/components/SmoothScroll";
-import CustomCursor from "@/components/CustomCursor";
 
 export default function RootLayout({
   children,
@@ -35,12 +43,9 @@ export default function RootLayout({
       <body
         className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased bg-background text-on-surface`}
       >
-        <SmoothScroll>
-          <CustomCursor />
-          {children}
-        </SmoothScroll>
+        {children}
+        <BackToTop />
       </body>
     </html>
   );
 }
-

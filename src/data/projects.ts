@@ -1,336 +1,498 @@
+export interface ChallengeSolution {
+  challenge: string;
+  solution: string;
+}
+
 export interface ProjectData {
   id: string;
   slug: string;
   title: string;
   category: string;
+  status: "Full-Stack App" | "Backend & Database" | "Frontend App" | "Archive";
+  featured?: boolean;
   shortDescription: string;
   fullDescription: string;
+  myContribution: string;
   image: string;
   liveUrl: string;
   clientGithub?: string;
   serverGithub?: string;
+  companionRepo?: {
+    label: string;
+    url: string;
+  };
   technologies: string[];
-  keyFeatures?: string[];
-  challenges?: string | string[];
-  futureImprovements?: string | string[];
+  keyFeatures: string[];
+  challenges: ChallengeSolution[] | string[];
+  futureImprovements: string[];
 }
 
 export const projectsData: ProjectData[] = [
   {
+    id: "grocify",
+    slug: "grocify",
+    title: "Grocify",
+    category: "Online Grocery / E-commerce Platform",
+    status: "Full-Stack App",
+    featured: true,
+    shortDescription:
+      "Farm-to-door organic grocery platform with category browsing, cart & Cash on Delivery checkout, authentication, and an AI shopping assistant.",
+    fullDescription:
+      "Grocify is a full-stack e-commerce application for online organic grocery shopping. Customers can browse produce across 8+ categories, search and filter items, manage a cart with live pricing, apply promo deals, and place orders with Cash on Delivery. A separate Express + MongoDB REST API manages products, users, orders, and Gemini-powered product assistance.",
+    myContribution:
+      "Built both the Next.js TypeScript frontend and the Express + MongoDB REST API, wired Better Auth / JWT session handling, implemented cart and COD checkout flows, and integrated the Ask Grocify AI endpoint.",
+    image: "/grocify.png",
+    liveUrl: "https://grocify-client-three.vercel.app/",
+    clientGithub: "https://github.com/SBHimel/grocify-client",
+    serverGithub: "https://github.com/SBHimel/grocify-server",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "HeroUI",
+      "Better Auth",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "JWT",
+      "Gemini AI API",
+    ],
+    keyFeatures: [
+      "8+ organic grocery categories with live search and filtering",
+      "Persistent shopping cart with real-time price and promo calculation",
+      "Protected checkout routes with Better Auth & JWT verification",
+      "Cash on Delivery order placement backed by MongoDB collections",
+      "Ask Grocify AI assistant connected via Express API",
+      "Responsive layout across mobile, tablet, and desktop screens",
+    ],
+    challenges: [
+      {
+        challenge: "Connecting natural-language AI product queries to real store inventory.",
+        solution:
+          "Built a dedicated backend endpoint using @google/generative-ai that passes structured product context so recommendations match actual catalog items.",
+      },
+      {
+        challenge: "Keeping client cart state and server-side order submission consistent.",
+        solution:
+          "Separated cart state management cleanly from API validation and protected checkout routes with token verification.",
+      },
+    ],
+    futureImprovements: [
+      "Complete end-to-end Stripe payment confirmation webhooks alongside Cash on Delivery",
+      "Order status timeline and delivery tracking updates for customers",
+      "Admin inventory management and stock-level alerts",
+    ],
+  },
+  {
+    id: "eventhive",
+    slug: "eventhive",
+    title: "EventHive",
+    category: "Backend REST API & PostgreSQL System",
+    status: "Backend & Database",
+    featured: true,
+    shortDescription:
+      "TypeScript, Express.js, and PostgreSQL backend API for event management and ticket booking with JWT auth, role checks, and seat validation.",
+    fullDescription:
+      "EventHive is a backend REST API and relational database project built for managing events and booking tickets. Users register as attendees or organizers, authenticate with bcrypt-hashed passwords and JWT tokens, create/update/delete their own events, and book or cancel tickets. The server verifies available seats before confirming bookings and calculates total ticket prices automatically.",
+    myContribution:
+      "Designed the PostgreSQL relational schema (users, events, bookings), wrote SQL queries and constraints, and implemented the Express + TypeScript REST API deployed on Vercel.",
+    image: "/eventhive.svg",
+    liveUrl: "https://eventhive-eight-rho.vercel.app",
+    serverGithub: "https://github.com/SBHimel/Next-Ass-2_EventHive",
+    companionRepo: {
+      label: "SQL Schema & Query Design",
+      url: "https://github.com/SBHimel/EventHive-Assignment-3",
+    },
+    technologies: [
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "SQL",
+      "pg",
+      "bcrypt",
+      "JWT",
+    ],
+    keyFeatures: [
+      "Role-based access control for Attendee and Organizer accounts",
+      "PostgreSQL relational tables with primary keys, foreign keys, and constraints",
+      "Automatic seat availability check and ticket total calculation before booking",
+      "Booking cancellation workflow that preserves booking history",
+      "JWT-protected routes with bcrypt password hashing",
+      "Companion SQL assignment covering JOIN, NOT EXISTS, GROUP BY, and revenue reports",
+    ],
+    challenges: [
+      {
+        challenge: "Preventing overbooking and keeping organizer permissions strictly scoped.",
+        solution:
+          "Enforced role checks in Express middleware, blocked organizers from booking their own events, and validated available_seats before updating booking records.",
+      },
+      {
+        challenge: "Maintaining accurate seat counts when bookings are cancelled.",
+        solution:
+          "Preserved cancelled rows in the bookings table for audit history while restoring seats on cancellation.",
+      },
+    ],
+    futureImprovements: [
+      "Wrap booking creation and seat updates in explicit PostgreSQL transactions (BEGIN/COMMIT)",
+      "Add pagination, date filtering, and search query parameters on public event listings",
+      "Build a lightweight Next.js frontend dashboard on top of the live API",
+    ],
+  },
+  {
     id: "aurastudy",
     slug: "aurastudy",
     title: "AuraStudy",
-    category: "Learning Management System / EdTech Platform",
-    shortDescription: "A modern Learning Management System designed to provide a structured and user-friendly learning experience for students and instructors.",
-    fullDescription: "AuraStudy is a comprehensive modern EdTech platform designed for students, instructors, and administrators. It features role-based access control, Google SSO integration, and a highly responsive modern UI enriched with micro-animations.",
-    image: "/aura.png", 
+    category: "Learning Management System / EdTech",
+    status: "Full-Stack App",
+    featured: true,
+    shortDescription:
+      "Learning Management System with Student, Instructor, and Admin dashboards, Better Auth + Google SSO, course management, and AI guidance.",
+    fullDescription:
+      "AuraStudy is a full-stack EdTech platform built to organize courses, student progress, and role-specific workflows. It supports Student, Instructor, and Administrator dashboards, Google OAuth alongside email authentication, interactive charts with Recharts, and AI-assisted study guidance.",
+    myContribution:
+      "Developed the Next.js frontend with HeroUI and Framer Motion, configured Better Auth with Google SSO, and built the TypeScript + Express + MongoDB backend with AI SDK integration.",
+    image: "/aura.png",
     liveUrl: "https://aurastudy-rouge.vercel.app/",
     clientGithub: "https://github.com/SBHimel/AuraStudy-client",
     serverGithub: "https://github.com/SBHimel/AuraStudy-server",
-    technologies: ["Next.js", "React", "Tailwind CSS", "HeroUI", "Better Auth", "Framer Motion", "MongoDB", "REST API"],
+    technologies: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "HeroUI",
+      "Better Auth",
+      "Framer Motion",
+      "Recharts",
+      "TypeScript",
+      "Express.js",
+      "MongoDB",
+    ],
     keyFeatures: [
       "Student, Instructor, and Administrator role-based dashboards",
-      "Better Auth authentication with Google SSO",
-      "One-click demo login for easy testing",
-      "Role-based navigation and protected routes",
-      "Modern responsive UI with Framer Motion animations",
-      "Comprehensive learning and course management features"
+      "Better Auth authentication with Google SSO and demo login",
+      "Protected role routes and persistent user sessions",
+      "Course browsing and learning progress analytics",
+      "AI-assisted study guidance via Express backend",
     ],
     challenges: [
-      "Implementing multiple role-based dashboards",
-      "Managing authentication and protected routes",
-      "Integrating Google OAuth",
-      "Creating a consistent experience for different user roles",
-      "Managing client-server communication"
+      {
+        challenge: "Isolating Student, Instructor, and Admin views cleanly without route leakage.",
+        solution:
+          "Created role-guarded navigation and server-side session validation so each role lands on its scoped workspace.",
+      },
+      {
+        challenge: "Coordinating Better Auth sessions between Next.js and a separate Express API.",
+        solution:
+          "Verified session tokens via jose-cjs on the Express server and standardized API error responses.",
+      },
     ],
     futureImprovements: [
-      "AI-powered learning recommendations",
-      "Advanced course analytics",
-      "Real-time notifications",
-      "Online assessments and certificates"
-    ]
-  },
-  {
-    id: "gizmogrid",
-    slug: "gizmogrid",
-    title: "GizmoGrid",
-    category: "Technology Marketplace",
-    shortDescription: "A multi-role technology marketplace that supports different workflows for buyers, sellers, managers, and administrators.",
-    fullDescription: "GizmoGrid is a sophisticated technology and smart device marketplace that supports multiple user roles including Admin, Manager, Seller, and Buyer. It provides dynamic product filtering, seller inventory management, and extensive analytics dashboards.",
-    image: "/gizmo.png",
-    liveUrl: "https://gizmogrid-kohl.vercel.app/",
-    clientGithub: "https://github.com/SBHimel/GizmoGrid-Client-SCIC",
-    serverGithub: "https://github.com/SBHimel/GizmoGrid-Server-SCIC",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "HeroUI", "Better Auth", "MongoDB", "Framer Motion", "Recharts"],
-    keyFeatures: [
-      "Admin, Manager, Seller, and Buyer roles",
-      "Comprehensive product marketplace with dynamic filtering",
-      "Seller inventory management system",
-      "Role-based dashboards and analytics visualization",
-      "Better Auth with Google and Facebook OAuth integration",
-      "Responsive dark/light interface themes"
+      "Add structured quizzes and automated course completion certificates",
+      "Introduce module-by-module video progress persistence",
+      "Expand instructor analytics with cohort completion metrics",
     ],
-    challenges: [
-      "Designing multi-role access control",
-      "Protecting role-specific dashboard routes",
-      "Managing different workflows for multiple user types",
-      "Building marketplace filtering and analytics dashboards"
-    ],
-    futureImprovements: [
-      "Payment gateway integration",
-      "Order tracking",
-      "Product reviews and ratings",
-      "Advanced seller analytics",
-      "Personalized product recommendations"
-    ]
   },
   {
     id: "skillswap",
     slug: "skillswap",
     title: "SkillSwap",
-    category: "Skill-Sharing and Freelancing Platform",
-    shortDescription: "A skill-sharing and freelancing platform designed to connect people who offer skills and services with users who need them.",
-    fullDescription: "SkillSwap is a dynamic platform designed to bridge the gap between freelancers and clients. It facilitates skill discovery, service sharing, and provides tailored role-based dashboards for different user types, all secured with modern authentication systems.",
+    category: "Skill-Sharing & Freelancing Platform",
+    status: "Full-Stack App",
+    featured: true,
+    shortDescription:
+      "Skill-sharing and freelance service marketplace featuring Freelancer, Client, and Admin dashboards, Better Auth, and account status protection.",
+    fullDescription:
+      "SkillSwap connects people offering services with clients looking for specific skills. Built with Next.js, HeroUI, Better Auth, Express.js, and MongoDB, it provides tailored dashboards for freelancers, clients, and administrators—including real-time account status verification during sign-in.",
+    myContribution:
+      "Built the client-side App Router pages, HeroUI dashboard views, Better Auth + Google OAuth integration, and the Express + MongoDB REST API including admin account-status checks.",
     image: "/skill.png",
     liveUrl: "https://skillswap-client-one.vercel.app/",
     clientGithub: "https://github.com/SBHimel/skillswap-a10-client",
     serverGithub: "https://github.com/SBHimel/skillswap-a10-server",
-    technologies: ["Next.js", "React", "Tailwind CSS", "HeroUI", "Better Auth", "Express.js", "MongoDB"],
+    technologies: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "HeroUI",
+      "Better Auth",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+    ],
     keyFeatures: [
-      "Freelancer, Client, and Admin specific roles",
-      "Email/password authentication along with Google OAuth",
-      "Strictly protected routes and role-based dashboards",
-      "Intuitive skill and service discovery mechanics",
-      "Fully responsive user interface for all devices"
+      "Freelancer, Client, and Admin role-based dashboards",
+      "Email/password and Google OAuth authentication with Better Auth",
+      "Real-time blocked-account check via Express admin endpoint",
+      "Service discovery and category browsing interface",
+      "Responsive layout across mobile and desktop viewports",
     ],
     challenges: [
-      "Managing multiple user roles",
-      "Maintaining session persistence",
-      "Protecting private routes",
-      "Creating different experiences for freelancers and clients"
+      {
+        challenge: "Preventing blocked users from accessing private dashboards after OAuth login.",
+        solution:
+          "Added a dedicated /admin/users/check-status verification step that intercepts blocked accounts before granting dashboard access.",
+      },
+      {
+        challenge: "Preventing private dashboards from losing session state on page reload.",
+        solution:
+          "Used Better Auth session hooks with clean loading states before enforcing client-side redirects.",
+      },
     ],
     futureImprovements: [
-      "Real-time messaging",
-      "Payment integration",
-      "Reviews and ratings",
-      "Freelancer verification",
-      "Advanced search and recommendations"
-    ]
+      "Add real-time client-freelancer messaging and proposal status updates",
+      "Add verified service reviews and milestone escrow tracking",
+      "Migrate server codebase to strict TypeScript",
+    ],
+  },
+  {
+    id: "the-hidden-chapter",
+    slug: "the-hidden-chapter",
+    title: "The Hidden Chapter",
+    category: "Interactive Narrative Web Experience",
+    status: "Full-Stack App",
+    shortDescription:
+      "A story-driven, chapter-by-chapter web experience blending hidden clues, personal writing, Framer Motion transitions, and JWT-gated chapters.",
+    fullDescription:
+      "The Hidden Chapter is a creative narrative project designed to blur the line between a personal website and an interactive story. What starts as a calm, familiar interface gradually reveals a hidden entrance into sequenced chapters, forgotten notes, and a final letter—backed by Express, MongoDB, and JWT cookie tokens.",
+    myContribution:
+      "Conceived, wrote, and developed the entire interactive story experience, Framer Motion animations, and Express + MongoDB + JWT chapter-unlock API.",
+    image: "/hidden-chapter.svg",
+    liveUrl: "https://the-hidden-chapter.vercel.app/",
+    clientGithub: "https://github.com/SBHimel/The-Hidden-Chapter",
+    serverGithub: "https://github.com/SBHimel/The-Hidden-Chapter-server",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "Framer Motion",
+      "JWT",
+      "Express.js",
+      "MongoDB",
+    ],
+    keyFeatures: [
+      "Multi-chapter progressive discovery flow with hidden clues",
+      "Smooth cinematic transitions built with Framer Motion",
+      "JWT cookie-based chapter progression state",
+      "Express + MongoDB backend storing chapter notes and state",
+    ],
+    challenges: [
+      {
+        challenge: "Keeping narrative pacing intuitive without spoiling hidden interactions.",
+        solution:
+          "Designed subtle visual cues and progressive unlock states using cookies and JWT tokens.",
+      },
+    ],
+    futureImprovements: [
+      "Add optional ambient audio controls with accessible mute/playback toggles",
+      "Support shareable chapter bookmarks for returning readers",
+    ],
   },
   {
     id: "ideavault",
     slug: "ideavault",
     title: "IdeaVault",
     category: "Startup Idea Sharing Platform",
-    shortDescription: "A platform where users can share, discover, search, filter, and discuss startup ideas.",
-    fullDescription: "IdeaVault acts as a central hub for innovators to publish, share, and discuss startup ideas. It boasts dynamic category filtering, a real-time case-insensitive search engine, and an interactive CRUD comment system for community engagement.",
+    status: "Full-Stack App",
+    shortDescription:
+      "Community platform where users publish, search, filter, and discuss startup ideas with real-time MongoDB regex search and comment CRUD.",
+    fullDescription:
+      "IdeaVault allows creators to pitch startup ideas, browse concepts by sector, run case-insensitive searches powered by MongoDB $regex queries, and engage in discussions using an authenticated add/edit/delete comment system.",
+    myContribution:
+      "Built the Next.js frontend with theme toggling and Axios data fetching, plus the Express + MongoDB backend for idea CRUD and authenticated comments.",
     image: "/idea.png",
     liveUrl: "https://ideavault-inky.vercel.app/",
     clientGithub: "https://github.com/SBHimel/ideavault",
     serverGithub: "https://github.com/SBHimel/ideavault-server",
-    technologies: ["Next.js", "React", "Tailwind CSS", "HeroUI", "Node.js", "Express.js", "MongoDB", "JWT", "Better Auth"],
+    technologies: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "HeroUI",
+      "Axios",
+      "Better Auth",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "JWT",
+    ],
     keyFeatures: [
-      "Startup idea publishing capabilities",
-      "Real-time case-insensitive search and dynamic category filtering",
-      "Fully functional CRUD comment system",
-      "Secure JWT authentication and Google login",
-      "Seamless Light and Dark mode toggle",
-      "Highly responsive 3-column masonry/grid layout"
+      "Startup idea publishing and dynamic category filtering",
+      "Real-time case-insensitive search powered by MongoDB $regex",
+      "Authenticated comment CRUD (add, edit, delete)",
+      "Light and dark theme toggle",
     ],
     challenges: [
-      "Implementing secure authentication",
-      "Building search and filtering",
-      "Managing authenticated comment CRUD operations",
-      "Creating responsive layouts"
+      {
+        challenge: "Ensuring only comment authors can edit or delete their comments.",
+        solution:
+          "Verified user identity on the Express server via JWT/session checks before allowing update or delete queries.",
+      },
     ],
     futureImprovements: [
-      "AI-powered startup idea validation",
-      "Voting and ranking system",
-      "Investor connection features",
-      "Advanced idea analytics"
-    ]
+      "Add upvoting and bookmarking for trending ideas",
+      "Add pagination and tag-based filtering",
+    ],
   },
   {
     id: "opal-tiles",
     slug: "opal-tiles",
     title: "Opal Tiles Gallery",
-    category: "Architecture",
-    shortDescription: "Premium architectural tile showcase with seamless GSAP transitions.",
-    fullDescription: "Premium architectural tile showcase with seamless GSAP transitions. It provides a luxurious browsing experience for high-end clients.",
+    category: "Catalog & Showcase",
+    status: "Full-Stack App",
+    shortDescription:
+      "Architectural tile catalog with authentication, search, detailed product views, and GSAP animations.",
+    fullDescription:
+      "Opal Tiles Gallery is a responsive showcase web application built with Next.js, Tailwind CSS, MongoDB, and GSAP transitions, allowing visitors to search tiles and inspect detailed views.",
+    myContribution:
+      "Built the responsive grid layout, search filtering, authentication flow, and GSAP scroll transitions.",
     image: "/project-1.png",
     liveUrl: "https://tiles-gallery-opal.vercel.app/",
     clientGithub: "https://github.com/SBHimel/Tiles-Gallery",
-    technologies: ["Next.js", "Tailwind", "GSAP"],
-    keyFeatures: ["Premium showcase", "GSAP transitions", "Responsive layout"],
-    challenges: "Implementing smooth GSAP scroll-triggered animations while keeping performance optimal across devices was tricky. Ensuring the tile grid layout remained pixel-perfect on all screen sizes required extensive responsive testing.",
-    futureImprovements: "Planning to add a CMS backend so clients can upload and manage their own tile catalogs. Will also integrate a 3D tile preview feature using Three.js for a more immersive experience."
+    technologies: ["Next.js", "Tailwind CSS", "MongoDB", "GSAP"],
+    keyFeatures: [
+      "Searchable architectural tile catalog",
+      "Detailed item view pages",
+      "GSAP scroll-triggered transitions",
+    ],
+    challenges: [
+      {
+        challenge: "Keeping GSAP animations smooth across varying viewport widths.",
+        solution:
+          "Scoped GSAP contexts cleanly and tested responsive grid breakpoints across mobile and desktop.",
+      },
+    ],
+    futureImprovements: [
+      "Add an admin dashboard for uploading and organizing new tile collections",
+    ],
   },
   {
     id: "pixen-studio",
     slug: "pixen-studio",
     title: "Pixen Studio",
-    category: "Agency",
-    shortDescription: "Minimalist digital portfolio with fluid Framer Motion animations.",
-    fullDescription: "Minimalist digital portfolio with fluid Framer Motion animations to showcase creative digital agency works.",
+    category: "Photography Service Marketplace",
+    status: "Full-Stack App",
+    shortDescription:
+      "Photography service showcase and marketplace built with Next.js, Tailwind CSS, Firebase auth, and Framer Motion.",
+    fullDescription:
+      "Pixen Studio features photography service listings, service CRUD flows, authentication, and client reviews styled with smooth Framer Motion transitions.",
+    myContribution:
+      "Implemented the responsive service listing pages, Firebase authentication, and Framer Motion page transitions.",
     image: "/project-2.png",
     liveUrl: "https://pixen-pearl.vercel.app/",
     clientGithub: "https://github.com/SBHimel/pixen",
-    technologies: ["React", "Vite", "Framer Motion"],
-    keyFeatures: ["Fluid animations", "Minimalist aesthetic", "Fast performance"],
-    challenges: "Achieving the perfect balance between minimalism and visual richness was the key challenge. Fine-tuning Framer Motion page transitions to feel natural without causing layout shifts required careful orchestration of animation timings.",
-    futureImprovements: "Looking to add a dark/light mode toggle with smooth theme transitions. Will also implement a blog section with MDX support to showcase design case studies."
+    technologies: ["Next.js", "React", "Tailwind CSS", "Firebase", "Framer Motion"],
+    keyFeatures: [
+      "Service listing and detail views",
+      "Firebase user authentication",
+      "Smooth Framer Motion UI transitions",
+    ],
+    challenges: [
+      {
+        challenge: "Orchestrating page transitions without causing layout shift.",
+        solution:
+          "Used consistent container heights and GPU-friendly transform animations.",
+      },
+    ],
+    futureImprovements: [
+      "Add booking calendar availability and client gallery previews",
+    ],
   },
   {
     id: "dragon-news",
     slug: "dragon-news",
     title: "Dragon News",
-    category: "Media",
-    shortDescription: "Full-stack news application with real-time Auth.js integration.",
-    fullDescription: "Full-stack news application with real-time Auth.js integration, categorizing global news feeds efficiently.",
+    category: "News Portal",
+    status: "Frontend App",
+    shortDescription:
+      "Dynamic news portal with category-wise filtering, server-side rendering, and Auth.js authentication.",
+    fullDescription:
+      "Dragon News organizes news articles by category using Next.js server-side rendering, Tailwind CSS, and Auth.js session handling.",
+    myContribution:
+      "Implemented category-based filtering, article detail routing, and Auth.js session integration.",
     image: "/project-3.png",
     liveUrl: "https://dragon-news-project-in-next.vercel.app/",
     clientGithub: "https://github.com/SBHimel/dragon-news-project-in-next",
-    technologies: ["Next.js", "Tailwind", "Auth.js"],
-    keyFeatures: ["Real-time Auth", "Server-side rendering", "Category filtering"],
-    challenges: "Integrating Auth.js for secure authentication while handling session management across server and client components was complex. Building the category-based filtering system with server-side rendering required deep understanding of Next.js data fetching.",
-    futureImprovements: "Will add a bookmark feature so users can save articles for later reading. Planning to implement push notifications for breaking news and a comment system with real-time updates."
+    technologies: ["Next.js", "Tailwind CSS", "Auth.js"],
+    keyFeatures: [
+      "Category-wise news filtering",
+      "Server-side rendered pages",
+      "Auth.js user authentication",
+    ],
+    challenges: [
+      {
+        challenge: "Handling Auth.js session state across server and client components.",
+        solution:
+          "Separated protected article details from public category feeds using Next.js App Router conventions.",
+      },
+    ],
+    futureImprovements: [
+      "Add saved article bookmarks and search filtering",
+    ],
   },
   {
     id: "keen-keeper",
     slug: "keen-keeper",
     title: "Keen Keeper",
-    category: "Productivity",
-    shortDescription: "Smart task management system with real-time Firebase syncing.",
-    fullDescription: "Smart task management system with real-time Firebase syncing for individuals and teams to stay productive.",
+    category: "Task Management",
+    status: "Archive",
+    shortDescription:
+      "Task management application built during Programming Hero Level 1 with React and Firebase.",
+    fullDescription:
+      "An early React and Firebase learning project focused on task state management, authentication, and real-time syncing.",
+    myContribution:
+      "Built the React task interface and connected Firebase state synchronization.",
     image: "/project-4.png",
     liveUrl: "https://keen-keeper-created-by-himel.netlify.app/",
     clientGithub: "https://github.com/SBHimel/Assignment-7-for-submit",
     technologies: ["React", "Firebase"],
-    keyFeatures: ["Real-time syncing", "Drag and drop", "Task categorization"],
-    challenges: "Setting up real-time Firebase listeners while avoiding memory leaks and unnecessary re-renders was a significant challenge. Designing an intuitive drag-and-drop interface for task reordering required careful state management.",
-    futureImprovements: "Planning to add team collaboration features with shared boards and role-based permissions. Will integrate calendar sync and deadline reminders with email notifications."
-  },
-  {
-    id: "ph-play-store",
-    slug: "ph-play-store",
-    title: "PH Play Store",
-    category: "Showcase",
-    shortDescription: "Interactive application hub built with performant vanilla JS.",
-    fullDescription: "Interactive application hub built with performant vanilla JS highlighting creative interactions.",
-    image: "/project-5.png",
-    liveUrl: "https://ph-play-store-created-by-himel.netlify.app/",
-    technologies: ["JavaScript", "CSS"],
-    keyFeatures: ["Vanilla JS performance", "App showcase layout"]
-  },
-  {
-    id: "book-vibe",
-    slug: "book-vibe",
-    title: "Book Vibe",
-    category: "E-Library",
-    shortDescription: "Dynamic library manager with React Context and LocalStorage.",
-    fullDescription: "Dynamic library manager with React Context and LocalStorage for tracking reading habits.",
-    image: "/project-6.png",
-    liveUrl: "https://book-vibe-created-by-himel.netlify.app/",
-    technologies: ["React", "Tailwind"],
-    keyFeatures: ["Local storage persistence", "React Context management"]
-  },
-  {
-    id: "lumina-saas",
-    slug: "lumina-saas",
-    title: "Lumina SaaS",
-    category: "Dashboard",
-    shortDescription: "High-performance data visualization platform for modern SaaS.",
-    fullDescription: "High-performance data visualization platform for modern SaaS focusing on analytics.",
-    image: "/project-7.png",
-    liveUrl: "https://incandescent-sunshine-8902d7.netlify.app/",
-    technologies: ["Vue", "Chart.js"],
-    keyFeatures: ["Data visualization", "Analytics dashboard"]
-  },
-  {
-    id: "spontaneous-3d",
-    slug: "spontaneous-3d",
-    title: "Spontaneous 3D",
-    category: "Portfolio",
-    shortDescription: "Immersive 3D personal brand showcase using Three.js R3F.",
-    fullDescription: "Immersive 3D personal brand showcase using Three.js R3F bringing a unique interactive portfolio experience.",
-    image: "/project-8.png",
-    liveUrl: "https://spontaneous-profiterole-c33b49.netlify.app/",
-    technologies: ["Three.js", "React"],
-    keyFeatures: ["3D rendering", "Interactive canvas"]
-  },
-  {
-    id: "assignment-1",
-    slug: "assignment-1",
-    title: "Assignment 1",
-    category: "Beginner Project",
-    shortDescription: "First HTML & CSS foundational project exploring basic web page structure and layout.",
-    fullDescription: "An early-stage assignment created during the initial phase of my web development learning journey. It focuses on fundamental HTML5 structure, basic layout styling with CSS3, and core web presentation principles.",
-    image: "/img-1.png",
-    liveUrl: "https://sbhimel.github.io/Assignment-1for-submit/",
-    clientGithub: "https://github.com/SBHimel/Assignment-1for-submit",
-    technologies: ["HTML5", "CSS3"],
     keyFeatures: [
-      "Semantic HTML5 structure",
-      "Basic CSS layout & styling",
-      "Responsive layout principles"
+      "Task creation and status updates",
+      "Firebase real-time synchronization",
     ],
     challenges: [
-      "Understanding core CSS box model concepts, alignment, and element positioning without external UI frameworks.",
-      "Learning basic positioning and styling principles for beginner web development."
+      {
+        challenge: "Preventing redundant re-renders from Firebase listeners.",
+        solution:
+          "Cleaned up effect subscriptions on unmount and structured component state cleanly.",
+      },
     ],
     futureImprovements: [
-      "Refactor layout using modern CSS Flexbox and Grid.",
-      "Enhance responsive design for modern screen sizes."
-    ]
-  },
-  {
-    id: "assignment-4",
-    slug: "assignment-4",
-    title: "Assignment 4",
-    category: "Beginner Project",
-    shortDescription: "Early JavaScript exploration focusing on DOM manipulation and basic dynamic logic.",
-    fullDescription: "A beginner-level frontend assignment created to practice JavaScript fundamentals, interactive DOM elements, event handling, and conditional logic.",
-    image: "/img-2.png",
-    liveUrl: "https://sbhimel.github.io/Assignment-4-for-submit/",
-    clientGithub: "https://github.com/SBHimel/Assignment-4-for-submit",
-    technologies: ["HTML5", "CSS3", "JavaScript"],
-    keyFeatures: [
-      "DOM Element Selection",
-      "Event Handling",
-      "Basic Interactive Logic"
+      "Add priority filters and due-date reminders",
     ],
-    challenges: [
-      "Grasping event handling and state updates using native vanilla JavaScript.",
-      "Connecting interactive elements with dynamic DOM updates cleanly."
-    ],
-    futureImprovements: [
-      "Enhance visual UI/UX design and accessibility.",
-      "Modularize JavaScript code into clean reusable functions."
-    ]
   },
   {
     id: "assignment-5",
     slug: "assignment-5",
-    title: "Assignment 5",
-    category: "Beginner Project",
-    shortDescription: "Interactive web page demonstrating form handling, JavaScript logic, and UI styling.",
-    fullDescription: "An early web development assignment building upon core frontend concepts, practicing form input handling, dynamic UI rendering, and structured styling.",
+    title: "Assignment 5 — Interactive JS",
+    category: "Early Foundation Project",
+    status: "Archive",
+    shortDescription:
+      "Early web development assignment practicing JavaScript form handling, DOM updates, and structured CSS styling.",
+    fullDescription:
+      "Built during the foundational JavaScript module to practice form validation, event listeners, and synchronous DOM updates.",
+    myContribution:
+      "Wrote all HTML, CSS, and vanilla JavaScript DOM interaction logic.",
     image: "/img-3.png",
     liveUrl: "https://sbhimel.github.io/Assignment-5-for-submit/",
     clientGithub: "https://github.com/SBHimel/Assignment-5-for-submit",
-    technologies: ["HTML5", "CSS3", "JavaScript"],
+    technologies: ["HTML", "CSS", "JavaScript"],
     keyFeatures: [
-      "Form Input Handling",
-      "Dynamic DOM Rendering",
-      "Structured Layout Design"
+      "Form input handling and validation",
+      "Dynamic DOM rendering",
+      "Responsive layout styling",
     ],
     challenges: [
-      "Handling user inputs correctly and updating DOM nodes synchronously upon user interaction.",
-      "Structuring JavaScript functions cleanly for basic application logic."
+      {
+        challenge: "Managing multiple DOM nodes reliably without a UI framework.",
+        solution:
+          "Organized event handlers into small helper functions for each interactive element.",
+      },
     ],
     futureImprovements: [
-      "Rebuild using modern React component architecture.",
-      "Incorporate smooth transitions and input validation rules."
-    ]
-  }
+      "Refactor into reusable React components with TypeScript types",
+    ],
+  },
 ];

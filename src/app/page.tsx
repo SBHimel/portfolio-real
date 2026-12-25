@@ -1,56 +1,82 @@
 import Navbar from "@/components/Navbar";
-import SocialSidebar from "@/components/SocialSidebar";
 import Hero from "@/components/Hero";
 import HeroVisual from "@/components/HeroVisual";
 import About from "@/components/About";
-import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
+import Skills from "@/components/Skills";
+import EducationLearning from "@/components/EducationLearning";
 import Experience from "@/components/Experience";
+import Blog from "@/components/Blog";
+import BeyondCode from "@/components/BeyondCode";
+import VideoResume from "@/components/VideoResume";
 import Contact from "@/components/Contact";
-import Education from "@/components/Education";
-import ScrollIndicator from "@/components/ScrollIndicator";
-import RocketAnimation from "@/components/RocketAnimation";
-import RainBackground from "@/components/RainBackground";
+import Footer from "@/components/Footer";
 import GlowBackground from "@/components/GlowBackground";
+import RainBackground from "@/components/RainBackground";
+import RocketAnimation from "@/components/RocketAnimation";
+import ScrollIndicator from "@/components/ScrollIndicator";
+import Reveal from "@/components/Reveal";
+import MobileLeftRail from "@/components/MobileLeftRail";
 
 export default function Home() {
   return (
-    <main className="min-h-screen relative overflow-hidden bg-background">
+    <div className="min-h-screen flex flex-col relative bg-background overflow-x-clip">
       <GlowBackground />
       <RainBackground />
-      
       <Navbar />
-      
-      <div className="relative z-10">
-        {/* Hero Section */}
-        <section id="home" className="min-h-screen flex items-center justify-center pt-24 lg:pt-20 relative overflow-hidden">
-          <RocketAnimation />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-            <div className="flex flex-col-reverse lg:grid lg:grid-cols-12 gap-10 items-center">
-              <SocialSidebar />
-              <Hero />
-              <HeroVisual />
+      <MobileLeftRail />
+
+      {/* Left padding on mobile (<768px) reserves space for MobileLeftRail so it never covers content */}
+      <div className="flex-1 flex flex-col pl-12 min-[410px]:pl-26 md:pl-0 relative z-10">
+        <main className="flex-1">
+          {/* 1. Hero Section */}
+          <section
+            id="home"
+            className="relative overflow-hidden pt-24 pb-8 md:pt-28 md:pb-10 px-4 sm:px-6 lg:px-8"
+          >
+            <RocketAnimation />
+            <div className="max-w-7xl mx-auto relative z-10">
+              <div className="flex flex-col-reverse lg:grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <Hero />
+                <HeroVisual />
+              </div>
+              <ScrollIndicator />
             </div>
+          </section>
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Reveal>
+              <About />
+            </Reveal>
+            <Reveal>
+              <VideoResume />
+            </Reveal>
+            <Reveal>
+              <Projects />
+            </Reveal>
+            <Reveal>
+              <Skills />
+            </Reveal>
+            <Reveal>
+              <EducationLearning />
+            </Reveal>
+            <Reveal>
+              <Experience />
+            </Reveal>
+            <Reveal>
+              <Blog />
+            </Reveal>
+            <Reveal>
+              <BeyondCode />
+            </Reveal>
+            <Reveal>
+              <Contact />
+            </Reveal>
           </div>
-        </section>
+        </main>
 
-        <div className="max-w-7xl mx-auto px-6">
-          <About />
-          <Skills />
-          <Education />
-          <Experience />
-          <Projects />
-          <Contact />
-        </div>
-        
-        <footer className="py-20 px-10 border-t border-white/5 text-center">
-          <p className="text-on-surface-variant font-mono text-sm">
-            © {new Date().getFullYear()} S.B. Himel. Crafted with <span className="text-secondary">Passion</span>.
-          </p>
-        </footer>
+        <Footer />
       </div>
-
-      <ScrollIndicator />
-    </main>
+    </div>
   );
 }
