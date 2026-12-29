@@ -78,8 +78,8 @@ export const profileData = {
     isReady: true,
     title: "S.B. Himel — Developer Video Introduction",
     durationLimit: "1 min 55 sec",
-    videoUrl: "https://youtu.be/7tOIz4EvHvk",
-    shareUrl: "https://youtu.be/7tOIz4EvHvk",
+    videoUrl: "https://youtu.be/-3taSj1aHdA",
+    shareUrl: "https://youtu.be/-3taSj1aHdA",
     embedType: "youtube",
     description:
       "Take a moment to learn about my journey, technical interests, and aspirations as an aspiring Full-Stack Web Developer.",
