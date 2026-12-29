@@ -89,6 +89,11 @@ export default async function ProjectDetails({
                 <span className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-white/75 text-xs font-mono">
                   {project.status}
                 </span>
+                {project.role && (
+                  <span className="px-3 py-1 rounded-full bg-purple-500/15 border border-purple-400/30 text-purple-200 text-xs font-mono">
+                    Role: {project.role}
+                  </span>
+                )}
               </div>
               <h1 className="headline-font text-3xl sm:text-5xl font-bold text-white tracking-tight">
                 {project.title}
@@ -172,23 +177,49 @@ export default async function ProjectDetails({
 
           {/* Overview & Actual Contribution */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-            <section className="md:col-span-7 space-y-3">
-              <h2 className="headline-font text-2xl font-bold text-white">
-                Overview
-              </h2>
-              <p className="text-on-surface-variant text-base leading-relaxed">
-                {project.fullDescription}
-              </p>
+            <section className="md:col-span-7 space-y-4">
+              <div className="space-y-2">
+                <h2 className="headline-font text-2xl font-bold text-white">
+                  Overview
+                </h2>
+                <p className="text-on-surface-variant text-base leading-relaxed">
+                  {project.fullDescription}
+                </p>
+              </div>
+
+              {project.purpose && (
+                <div className="space-y-1.5 pt-2">
+                  <h3 className="headline-font text-lg font-bold text-white">
+                    Purpose &amp; Concept
+                  </h3>
+                  <p className="text-on-surface-variant text-sm sm:text-base leading-relaxed">
+                    {project.purpose}
+                  </p>
+                </div>
+              )}
             </section>
 
-            <section className="md:col-span-5 rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-2.5">
-              <h2 className="headline-font text-lg font-bold text-white flex items-center gap-2">
-                <UserCheck size={18} className="text-secondary" />
-                My Contribution
-              </h2>
-              <p className="text-sm text-on-surface-variant leading-relaxed">
-                {project.myContribution}
-              </p>
+            <section className="md:col-span-5 rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-4">
+              <div className="space-y-2">
+                <h2 className="headline-font text-lg font-bold text-white flex items-center gap-2">
+                  <UserCheck size={18} className="text-secondary" />
+                  {project.role ? `My Role: ${project.role}` : "My Contribution"}
+                </h2>
+                <p className="text-sm text-on-surface-variant leading-relaxed">
+                  {project.myContribution}
+                </p>
+              </div>
+
+              {project.developmentApproach && (
+                <div className="space-y-1.5 pt-3 border-t border-white/10">
+                  <h3 className="headline-font text-sm font-bold text-white">
+                    Development Approach
+                  </h3>
+                  <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                    {project.developmentApproach}
+                  </p>
+                </div>
+              )}
             </section>
           </div>
 

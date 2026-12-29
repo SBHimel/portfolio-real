@@ -8,10 +8,20 @@ export interface ProjectData {
   slug: string;
   title: string;
   category: string;
-  status: "Full-Stack App" | "Backend & Database" | "Frontend App" | "Archive";
+  status:
+    | "Full-Stack App"
+    | "Backend & Database"
+    | "Frontend App"
+    | "Creative Project"
+    | "Archive";
+  group?: "development" | "creative";
+  accent?: "amber" | "indigo";
+  role?: string;
   featured?: boolean;
   shortDescription: string;
   fullDescription: string;
+  purpose?: string;
+  developmentApproach?: string;
   myContribution: string;
   image: string;
   liveUrl: string;
@@ -34,6 +44,7 @@ export const projectsData: ProjectData[] = [
     title: "Grocify",
     category: "Online Grocery / E-commerce Platform",
     status: "Full-Stack App",
+    group: "development",
     featured: true,
     shortDescription:
       "Farm-to-door organic grocery platform with category browsing, cart & Cash on Delivery checkout, authentication, and an AI shopping assistant.",
@@ -90,6 +101,7 @@ export const projectsData: ProjectData[] = [
     title: "EventHive",
     category: "Backend REST API & PostgreSQL System",
     status: "Backend & Database",
+    group: "development",
     featured: true,
     shortDescription:
       "TypeScript, Express.js, and PostgreSQL backend API for event management and ticket booking with JWT auth, role checks, and seat validation.",
@@ -146,6 +158,7 @@ export const projectsData: ProjectData[] = [
     title: "AuraStudy",
     category: "Learning Management System / EdTech",
     status: "Full-Stack App",
+    group: "development",
     featured: true,
     shortDescription:
       "Learning Management System with Student, Instructor, and Admin dashboards, Better Auth + Google SSO, course management, and AI guidance.",
@@ -200,6 +213,7 @@ export const projectsData: ProjectData[] = [
     title: "SkillSwap",
     category: "Skill-Sharing & Freelancing Platform",
     status: "Full-Stack App",
+    group: "development",
     featured: true,
     shortDescription:
       "Skill-sharing and freelance service marketplace featuring Freelancer, Client, and Admin dashboards, Better Auth, and account status protection.",
@@ -251,14 +265,21 @@ export const projectsData: ProjectData[] = [
     slug: "the-hidden-chapter",
     title: "The Hidden Chapter",
     category: "Interactive Narrative Web Experience",
-    status: "Full-Stack App",
+    status: "Creative Project",
+    group: "creative",
+    accent: "amber",
+    role: "Solo Developer",
     shortDescription:
-      "A story-driven, chapter-by-chapter web experience blending hidden clues, personal writing, Framer Motion transitions, and JWT-gated chapters.",
+      "A story-driven, chapter-by-chapter web experience blending quiet wishes on the surface with hidden clues, memories, and a final letter.",
     fullDescription:
-      "The Hidden Chapter is a creative narrative project designed to blur the line between a personal website and an interactive story. What starts as a calm, familiar interface gradually reveals a hidden entrance into sequenced chapters, forgotten notes, and a final letter—backed by Express, MongoDB, and JWT cookie tokens.",
+      "The Hidden Chapter is an independent creative web project designed to blur the line between a personal website and an interactive story. What starts as a calm collection of wishes gradually reveals a hidden entrance into sequenced chapters, diary pages, symbolic discoveries, and a final letter—backed by Express, MongoDB, and JWT cookie tokens.",
+    purpose:
+      "Created to explore how a web interface can hold quiet storytelling, pacing, and personal writing rather than behaving like a standard dashboard or landing page.",
+    developmentApproach:
+      "Built the frontend in Next.js and TypeScript with Framer Motion for restrained chapter transitions, paired with a dedicated Express + MongoDB + JWT cookie backend to persist chapter progression.",
     myContribution:
-      "Conceived, wrote, and developed the entire interactive story experience, Framer Motion animations, and Express + MongoDB + JWT chapter-unlock API.",
-    image: "/hidden-chapter.svg",
+      "Solo Developer — independently conceptualized, wrote, designed, built, and deployed both the Next.js experience and the Express + MongoDB backend.",
+    image: "/the-hidden-chapter.png",
     liveUrl: "https://the-hidden-chapter.vercel.app/",
     clientGithub: "https://github.com/SBHimel/The-Hidden-Chapter",
     serverGithub: "https://github.com/SBHimel/The-Hidden-Chapter-server",
@@ -273,10 +294,11 @@ export const projectsData: ProjectData[] = [
       "MongoDB",
     ],
     keyFeatures: [
-      "Multi-chapter progressive discovery flow with hidden clues",
-      "Smooth cinematic transitions built with Framer Motion",
+      "Calm public wishes page concealing an interactive hidden entrance",
+      "Multi-chapter progressive discovery flow with diary pages and symbolic clues",
+      "Smooth chapter transitions built with Framer Motion",
       "JWT cookie-based chapter progression state",
-      "Express + MongoDB backend storing chapter notes and state",
+      "Express + MongoDB backend storing chapter notes and unlock states",
     ],
     challenges: [
       {
@@ -288,6 +310,64 @@ export const projectsData: ProjectData[] = [
     futureImprovements: [
       "Add optional ambient audio controls with accessible mute/playback toggles",
       "Support shareable chapter bookmarks for returning readers",
+    ],
+  },
+  {
+    id: "hfts-horizon",
+    slug: "hfts-horizon",
+    title: "HFTS Horizon",
+    category: "Countdown & Memory Sharing Platform",
+    status: "Creative Project",
+    group: "creative",
+    accent: "indigo",
+    role: "Solo Developer",
+    shortDescription:
+      "An evergreen New Year countdown and memory-sharing platform featuring animated sky lanterns, a Memory Vault, and a midnight preview mode.",
+    fullDescription:
+      "HFTS Horizon is an independent creative web application built as an evergreen midnight beacon for New Year countdowns, floating sky lantern wishes, and shared memories. Visitors can watch the live countdown to 2027 (UTC+6), release glowing sky lanterns, explore the Memory Vault, or preview the midnight celebration.",
+    purpose:
+      "Designed to turn a simple New Year countdown into an atmospheric, interactive memory space where wishes float across a quiet night sky.",
+    developmentApproach:
+      "Developed the client with Next.js 16, TypeScript, Tailwind CSS v4, Framer Motion, and Better Auth, connected to an Express 5 + Mongoose backend managing lantern lifecycles and saved memories.",
+    myContribution:
+      "Solo Developer — independently conceptualized, designed, engineered, and deployed the frontend, lantern animations, Better Auth flow, and Express 5 + Mongoose API.",
+    image: "/hfts-horizon.png",
+    liveUrl: "https://hfts-horizon.vercel.app/",
+    clientGithub: "https://github.com/SBHimel/HFTS-client",
+    serverGithub: "https://github.com/SBHimel/HFTS-Server",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Better Auth",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+    ],
+    keyFeatures: [
+      "Live New Year 2027 countdown timer (Days, Hours, Minutes, Seconds in UTC+6)",
+      "Animated floating sky lanterns with custom flicker, sway, and glow keyframes",
+      "Release a Lantern and Memory Vault interactive workflows",
+      "Preview Midnight mode to experience the celebration state ahead of time",
+      "Better Auth authentication paired with Express 5 and Mongoose lifecycle scripts",
+    ],
+    challenges: [
+      {
+        challenge: "Rendering multiple animated sky lanterns smoothly without crowding the countdown.",
+        solution:
+          "Combined lightweight CSS keyframe animations (flicker, sway, drift) with positioned sky layers around the central countdown focus.",
+      },
+      {
+        challenge: "Managing lantern lifecycles and user-submitted memories across client and server.",
+        solution:
+          "Structured dedicated Mongoose models and initialization scripts in the Express 5 server alongside Better Auth session handling.",
+      },
+    ],
+    futureImprovements: [
+      "Add seasonal theme presets for future annual countdown milestones",
+      "Expand Memory Vault filtering and private/public visibility controls",
     ],
   },
   {
